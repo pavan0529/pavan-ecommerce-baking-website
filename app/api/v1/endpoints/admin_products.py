@@ -61,7 +61,12 @@ async def delete_product(product_id: str, db: AsyncIOMotorDatabase = Depends(get
 @router.post("/{product_id}/images", response_model=ProductResponse)
 async def upload_images(
     product_id: str,
-    files: list[UploadFile] = File(..., description="One or more JPG/PNG/WEBP images"),
+    files: list[UploadFile] = File(
+        ...,
+        description="One or more JPG/PNG/WEBP images",
+        # format=binary makes Swagger UI show a "Choose File" button
+        json_schema_extra={"items": {"type": "string", "format": "binary"}},
+    ),
     db: AsyncIOMotorDatabase = Depends(get_database),
 ):
     """Upload one or more images (max 5 MB each, max 10 per product)."""
