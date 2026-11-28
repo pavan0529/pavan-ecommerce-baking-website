@@ -1,0 +1,20 @@
+# Virtual environments
+venv/
+.venv/
+
+# Secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Uploaded images (keep the folder, ignore the files)
+uploads/products/*
+!uploads/products/.gitkeep
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
