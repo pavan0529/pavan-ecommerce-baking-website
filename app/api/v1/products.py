@@ -5,7 +5,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from app.database.connection import get_database
 from app.schemas.product import ProductListResponse, ProductResponse
-from app.services import product_service
+from app.models import product as product_service
 
 router = APIRouter(prefix="/products", tags=["Products"])
 

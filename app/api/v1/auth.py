@@ -4,12 +4,12 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from app.api.deps import get_current_user
+from app.core.security import get_current_user
 from app.core.config import settings
 from app.core.security import create_access_token
 from app.database.connection import get_database
 from app.schemas.user import Token, UserCreate, UserResponse
-from app.services import user_service
+from app.models import user as user_service
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -42,7 +42,7 @@ async def login(
     if not user["is_active"]:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Account is deactivated")
 
-    token = create_access_token(subject=user["id"])
+    token = create_access_token(user["id"])
     return Token(access_token=token, expires_in_minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
 
 

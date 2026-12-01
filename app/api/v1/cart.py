@@ -3,10 +3,10 @@
 from fastapi import APIRouter, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from app.api.deps import get_current_user
+from app.core.security import get_current_user
 from app.database.connection import get_database
 from app.schemas.cart import CartItemAdd, CartItemUpdate, CartResponse
-from app.services import cart_service
+from app.models import cart as cart_service
 
 router = APIRouter(prefix="/cart", tags=["Cart"])
 

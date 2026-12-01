@@ -3,10 +3,10 @@
 from fastapi import APIRouter, Depends, status
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from app.api.deps import get_current_admin
+from app.core.security import get_current_admin
 from app.database.connection import get_database
 from app.schemas.category import CategoryCreate, CategoryResponse, CategoryUpdate
-from app.services import category_service
+from app.models import category as category_service
 
 router = APIRouter(prefix="/categories", tags=["Categories"])
 

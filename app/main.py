@@ -13,15 +13,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api.v1.router import api_router
+from app.api.v1 import api_router
 from app.core.config import settings
 from app.database.connection import (
     close_mongo_connection,
     connect_to_mongo,
-    get_database,
     ping_database,
 )
-from app.database.indexes import create_indexes
 
 # ---------- Logging ----------
 logging.basicConfig(
@@ -38,7 +36,6 @@ logger = logging.getLogger("app")
 async def lifespan(app: FastAPI):
     """Code before 'yield' runs at startup, code after it runs at shutdown."""
     await connect_to_mongo()
-    await create_indexes(get_database())
     Path(settings.UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
     logger.info("%s v%s started", settings.APP_NAME, settings.APP_VERSION)
     yield

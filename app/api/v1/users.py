@@ -3,10 +3,10 @@
 from fastapi import APIRouter, Depends, Query
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from app.api.deps import get_current_admin, get_current_user
+from app.core.security import get_current_admin, get_current_user
 from app.database.connection import get_database
 from app.schemas.user import UserResponse, UserUpdate
-from app.services import user_service
+from app.models import user as user_service
 
 router = APIRouter(prefix="/users", tags=["Users"])
 

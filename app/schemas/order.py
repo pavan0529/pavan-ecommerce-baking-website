@@ -1,9 +1,18 @@
 from datetime import datetime
+from enum import Enum
 
 from pydantic import BaseModel, Field
 
-from app.models.order import OrderStatus
 from app.schemas.common import PaginatedResponse
+
+
+class OrderStatus(str, Enum):
+    """The five stages an order can be in."""
+    PENDING = "pending"
+    CONFIRMED = "confirmed"
+    SHIPPED = "shipped"
+    DELIVERED = "delivered"
+    CANCELLED = "cancelled"
 
 
 class ShippingAddress(BaseModel):

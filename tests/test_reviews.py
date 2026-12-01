@@ -39,3 +39,27 @@ def test_full_review_workflow_and_average(client, customer_headers, admin_header
     # Admin moderation: delete someone else's review
     assert client.delete(f"{API}/reviews/{review_id}", headers=admin_headers).status_code == 204
     assert client.get(f"{API}/products/{pid}").json()["review_count"] == 1
+
+
+def test_helpful_voting(client, customer_headers, admin_headers, product):
+    pid = product["id"]
+    buy_and_deliver(client, customer_headers, admin_headers, pid)
+    review_id = client.post(
+        f"{API}/products/{pid}/reviews", json={"rating": 5}, headers=customer_headers
+    ).json()["id"]
+    url = f"{API}/reviews/{review_id}/vote"
+
+    # Authors cannot vote on their own review
+    assert client.post(url, json={"helpful": True}, headers=customer_headers).status_code == 400
+
+    voter = register_and_login(client, "voter")
+    voted = client.post(url, json={"helpful": True}, headers=voter).json()
+    assert voted["helpful_count"] == 1 and voted["unhelpful_count"] == 0
+
+    # Voting twice does not double count; switching moves the vote
+    assert client.post(url, json={"helpful": True}, headers=voter).json()["helpful_count"] == 1
+    switched = client.post(url, json={"helpful": False}, headers=voter).json()
+    assert switched["helpful_count"] == 0 and switched["unhelpful_count"] == 1
+
+    listing = client.get(f"{API}/products/{pid}/reviews", params={"sort_by": "most_helpful"})
+    assert listing.status_code == 200

@@ -5,11 +5,11 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, Query
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from app.api.deps import get_current_admin
+from app.core.security import get_current_admin
 from app.database.connection import get_database
 from app.models.order import OrderStatus
 from app.schemas.order import OrderAnalytics, OrderListResponse, OrderResponse, OrderStatusUpdate
-from app.services import order_service
+from app.models import order as order_service
 
 router = APIRouter(
     prefix="/admin/orders",

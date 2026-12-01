@@ -15,6 +15,10 @@ class ReviewUpdate(BaseModel):
     comment: str | None = Field(default=None, max_length=1000)
 
 
+class ReviewVote(BaseModel):
+    helpful: bool = Field(..., description="true = helpful, false = not helpful")
+
+
 class ReviewResponse(BaseModel):
     id: str
     product_id: str
@@ -22,6 +26,8 @@ class ReviewResponse(BaseModel):
     username: str
     rating: int
     comment: str | None = None
+    helpful_count: int = 0
+    unhelpful_count: int = 0
     created_at: datetime
     updated_at: datetime
 

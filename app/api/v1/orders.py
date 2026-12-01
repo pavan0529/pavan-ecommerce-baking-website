@@ -3,10 +3,10 @@
 from fastapi import APIRouter, Depends, Query, status
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from app.api.deps import get_current_user
+from app.core.security import get_current_user
 from app.database.connection import get_database
 from app.schemas.order import OrderCreate, OrderListResponse, OrderResponse
-from app.services import order_service
+from app.models import order as order_service
 
 router = APIRouter(prefix="/orders", tags=["Orders"])
 

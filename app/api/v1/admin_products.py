@@ -3,10 +3,10 @@
 from fastapi import APIRouter, Depends, File, Query, UploadFile, status
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from app.api.deps import get_current_admin
+from app.core.security import get_current_admin
 from app.database.connection import get_database
 from app.schemas.product import ProductCreate, ProductListResponse, ProductResponse, ProductUpdate
-from app.services import product_service
+from app.models import product as product_service
 
 # The admin dependency on the router protects every endpoint below
 router = APIRouter(

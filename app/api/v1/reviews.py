@@ -3,10 +3,16 @@
 from fastapi import APIRouter, Depends, Query, status
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from app.api.deps import get_current_user
+from app.core.security import get_current_user
 from app.database.connection import get_database
-from app.schemas.review import ReviewCreate, ReviewListResponse, ReviewResponse, ReviewUpdate
-from app.services import review_service
+from app.schemas.review import (
+    ReviewCreate,
+    ReviewListResponse,
+    ReviewResponse,
+    ReviewUpdate,
+    ReviewVote,
+)
+from app.models import review as review_service
 
 router = APIRouter(tags=["Reviews"])
 
@@ -31,7 +37,7 @@ async def product_reviews(
     product_id: str,
     page: int = Query(1, ge=1),
     page_size: int = Query(10, ge=1, le=50),
-    sort_by: str = Query("newest", pattern="^(newest|oldest|highest|lowest)$"),
+    sort_by: str = Query("newest", pattern="^(newest|oldest|highest|lowest|most_helpful)$"),
     db: AsyncIOMotorDatabase = Depends(get_database),
 ):
     return await review_service.list_reviews(db, product_id, page, page_size, sort_by)
@@ -56,3 +62,14 @@ async def delete_review(
 ):
     """Delete your own review. Admins can delete any review (moderation)."""
     await review_service.delete_review(db, review_id, user)
+
+
+@router.post("/reviews/{review_id}/vote", response_model=ReviewResponse)
+async def vote_on_review(
+    review_id: str,
+    data: ReviewVote,
+    user: dict = Depends(get_current_user),
+    db: AsyncIOMotorDatabase = Depends(get_database),
+):
+    """Mark another customer's review as helpful (true) or not helpful (false)."""
+    return await review_service.vote_review(db, review_id, user, data.helpful)
