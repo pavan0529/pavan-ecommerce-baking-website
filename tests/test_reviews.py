@@ -3,7 +3,7 @@ from tests.test_cart_orders import ADDRESS
 
 
 def buy_and_deliver(client, headers, admin_headers, product_id):
-    client.post(f"{API}/cart/add", json={"product_id": product_id}, headers=headers)
+    client.post(f"{API}/cart/add", json={"product_id": product_id, "quantity": 1}, headers=headers)
     order_id = client.post(f"{API}/orders", json={"shipping_address": ADDRESS}, headers=headers).json()["id"]
     for step in ("confirmed", "shipped", "delivered"):
         client.patch(f"{API}/admin/orders/{order_id}/status", json={"status": step}, headers=admin_headers)

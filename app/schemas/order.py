@@ -23,7 +23,7 @@ class ShippingAddress(BaseModel):
     city: str = Field(..., min_length=2, max_length=50)
     state: str = Field(..., min_length=2, max_length=50)
     postal_code: str = Field(..., pattern=r"^[0-9A-Za-z -]{4,10}$")
-    country: str = Field(default="India", max_length=50)
+    country: str = Field(..., max_length=50)
 
 
 class OrderCreate(BaseModel):

@@ -96,7 +96,7 @@ def main():
 
     print("\n--- 6. Place an order ---")
     address = {"full_name": "Pavan Sai Teja", "phone": "9876543210", "address_line1": "12 MG Road",
-               "city": "Hyderabad", "state": "Telangana", "postal_code": "500001"}
+               "city": "Hyderabad", "state": "Telangana", "postal_code": "500001", "country": "India"}
     order = call("Place order", "POST", "/orders", headers=customer, json={"shipping_address": address},
                  show=lambda d: f"status={d['status']}, total={d['total_amount']}")
     call("Check stock after order", "GET", f"/products/{product['id']}",

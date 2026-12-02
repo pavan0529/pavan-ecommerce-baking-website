@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 class CartItemAdd(BaseModel):
     product_id: str
-    quantity: int = Field(default=1, ge=1, le=50)
+    quantity: int = Field(..., ge=1, le=50)
 
 
 class CartItemUpdate(BaseModel):

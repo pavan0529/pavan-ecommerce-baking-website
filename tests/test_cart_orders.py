@@ -7,6 +7,7 @@ ADDRESS = {
     "city": "Hyderabad",
     "state": "Telangana",
     "postal_code": "500001",
+    "country": "India",
 }
 
 
@@ -32,7 +33,7 @@ def test_cart_stock_check(client, customer_headers, product):
 
 
 def test_users_cannot_touch_each_others_cart(client, customer_headers, product):
-    cart = client.post(f"{API}/cart/add", json={"product_id": product["id"]}, headers=customer_headers).json()
+    cart = client.post(f"{API}/cart/add", json={"product_id": product["id"], "quantity": 1}, headers=customer_headers).json()
     item_id = cart["items"][0]["id"]
     other = register_and_login(client, "otheruser")
     assert client.delete(f"{API}/cart/remove/{item_id}", headers=other).status_code == 404
