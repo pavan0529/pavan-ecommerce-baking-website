@@ -237,10 +237,3 @@ When running outside local development:
    ```
 4. Check `GET /health` returns `"database": "connected"`.
 5. Back up the `uploads/products` folder together with the database, because images are stored on disk.
-
-## Not Implemented / Known Limitations
-
-- Image resizing and optimization (optional in the assignment)
-- Docker configuration (optional in the assignment)
-- Images are stored on the local disk, so a multi-server deployment would need shared or cloud storage
-- Orders use atomic per-product stock updates with manual rollback instead of multi-document transactions, which keeps it compatible with a standalone local MongoDB
